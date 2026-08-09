@@ -1,0 +1,43 @@
+#lang racket/base
+
+; Signature: last-item (lst)
+; Type: [List(T) -> T]
+; Purpose: Returns the last item in a non-empty list.
+; Pre-conditions: The list is non-empty.
+; Tests:
+; (last-item '(1 2 3)) => 3
+; (last-item '(a b c)) => c
+(define last-item
+  (lambda (lst)
+    (if (eq? (cdr lst) '())
+        (car lst)
+        (last-item (cdr lst)))))
+
+; Signature: remove-last-item (lst)
+; Type: [List(T) -> List(T)]
+; Purpose: Returns the list without its last item.
+; Pre-conditions: The list is non-empty.
+; Tests:
+; (remove-last-item '(1 2 3)) => '(1 2)
+; (remove-last-item '(a b c d)) => '(a b c)
+(define remove-last-item
+    (lambda (lst)
+    (if (eq? (cdr lst) '())
+    '()
+    (cons (car lst) (remove-last-item (cdr lst)))
+)))
+
+; Signature: rotate-nth (lst,n)
+; Type: [List(T)*number -> List(T)]
+; Purpose: Rotates the list n times to the right.
+; Pre-conditions: n is a non-negative integer.
+; Tests:
+; (rotate-nth '(1 2 3) 1) => '(3 1 2)
+; (rotate-nth '(1 2 3) 2) => '(2 3 1)
+(define rotate-nth
+    (lambda (lst n)
+    (if (= n 0)
+    lst
+    (rotate-nth (cons (last-item lst) (remove-last-item lst)) (- n 1))
+)
+))
